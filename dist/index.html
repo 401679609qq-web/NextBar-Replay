@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1018">
+<meta name="description" content="一根一根读图，先记录方向，再揭晓并复盘。可在本机导入 CSV，离线使用。">
+<title>下一根 · K 线盲测</title>
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#b1a2ff"/><path d="M10 13v14m8-19v16m8-16v12" stroke="#121523" stroke-width="1.8"/><path d="M10 16v8m8-12v8m8-9v6" stroke="#121523" stroke-width="5.2"/></svg>下一根<span>NextBar</span></div>
+  <nav aria-label="功能"><button class="tab active" id="play">盲测练习</button><button class="tab" id="review">复盘记录</button></nav>
+  <div class="actions"><button id="import" class="btn"><i data-i="upload"></i>导入 CSV</button><button class="btn square" id="help" aria-label="使用说明" title="使用说明"><i data-i="help"></i></button></div>
+</div></header>
+<main class="wrap">
+<div id="notice" role="status" hidden></div>
+<section id="training">
+  <div class="intro">
+    <div class="topic"><h1>方向盲测</h1><span id="source" class="badge">模拟数据</span></div>
+    <div class="introEnd"><div class="progress"><div><span>本轮进度</span><b id="counter"></b></div><div id="track"></div></div><button class="btn" id="restart"><i data-i="round"></i>新一轮</button></div>
+  </div>
+  <div class="layout">
+    <article class="panel price">
+      <div class="chartInfo">
+        <div class="chartTop"><h2 id="market"></h2><span class="muted" id="time"></span>
+          <div class="zoom"><button aria-label="缩小图表" title="缩小图表" id="zoomOut"><i data-i="minus"></i></button><button aria-label="放大图表" title="放大图表" id="zoomIn"><i data-i="plus"></i></button></div>
+        </div>
+        <div id="ohlc" class="ohlc"></div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <div class="chartBottom"><span id="visible"></span><span><i data-i="eye"></i><span id="blind"></span></span></div>
+    </article>
+    <article class="panel decision" id="decision">
+      <div id="ask">
+        <div class="overline"><i data-i="target"></i>预判方向</div>
+        <h2>下一根会怎么收？</h2>
+        <div class="choices" id="choices">
+          <button class="choice up" data-guess="up"><i data-i="up"></i>看涨<span>收盘高于开盘</span><kbd>1</kbd></button>
+          <button class="choice down" data-guess="down"><i data-i="down"></i>看跌<span>收盘低于开盘</span><kbd>2</kbd></button>
+          <button class="choice skip" data-guess="skip"><i data-i="pause"></i>观望<span>不计入命中率</span><kbd>3</kbd></button>
+        </div>
+        <div class="reason"><label for="note">判断理由 <small>选填</small></label><div id="tags" class="tags"></div>
+        <textarea id="note" rows="2" maxlength="240" placeholder="选个标签，或写下你看到的细节…"></textarea></div>
+      </div>
+      <div id="answer" hidden aria-live="polite"></div>
+    </article>
+  </div>
+  <section aria-label="本轮统计" class="panel stats" id="stats"></section>
+  <div class="foot"><span><i data-i="info"></i>命中率只计算看涨、看跌的有效判断，平盘除外。</span><span id="saved"></span></div>
+</section>
+<section id="records" hidden>
+  <div class="intro"><div class="topic"><h1>复盘记录</h1></div><div class="actions"><button class="btn" id="export"><i data-i="download"></i>导出 CSV</button><button class="btn square" id="clear" aria-label="清除记录" title="清除记录"><i data-i="trash"></i></button></div></div>
+  <div class="reviewTools"><div class="tabs" id="types"><button data-kind="demo" class="active">模拟数据</button><button data-kind="local">导入数据</button></div>
+    <select aria-label="筛选结果" id="filter"><option value="">全部结果</option><option value="miss">只看未命中</option><option value="hit">只看命中</option><option value="skip">只看观望</option><option value="flat">只看平盘</option></select></div>
+  <section class="panel stats" id="historyStats"></section>
+  <div class="log panel" id="log"></div>
+  <div class="foot"><span>点开每条记录，可回看当时的图表和笔记。导出包含当前筛选结果。</span><span>此浏览器最多保存最近 500 条。</span></div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="dialogHead"><h2 id="modalTitle"></h2><button aria-label="关闭" id="close"><i data-i="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
